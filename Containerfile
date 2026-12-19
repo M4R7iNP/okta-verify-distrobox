@@ -14,6 +14,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     sudo \
     && rm -rf /var/lib/apt/lists/*
 
+RUN printf '%s\n' \
+    '#!/bin/sh' \
+    'exec distrobox-host-exec xdg-open "$@"' \
+    > /usr/local/bin/xdg-open \
+    && chmod +x /usr/local/bin/xdg-open
+
 # Kopier inn og installer Okta Verify
 COPY okta-verify*.deb /tmp/
 RUN apt-get update && apt-get install -y /tmp/okta-verify*.deb \
